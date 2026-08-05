@@ -1,6 +1,6 @@
 from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 from dotenv import load_dotenv
-from typing import TypedDict
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -9,22 +9,18 @@ llm = HuggingFaceEndpoint(
     task="text-generation"
 )
 
-
-# Chat Model
 model = ChatHuggingFace(llm=llm)
 
+class Review(BaseModel):
+    sentiment: str = Field(description="The sentiment of the review")
+    summary: str = Field(description="A brief summary of the review")
 
-#schema
-class Review(TypedDict):
-    sentiment: str
-    summary: str
-    
-    
-# Structured Output
-structured_model =  model.with_structured_output(Review)
+structured_model = model.with_structured_output(Review)
 
-result = structured_model.invoke("""the hardware is great but the software is not good""")
+result = structured_model.invoke(
+    "The hardware is great but the software is not good."
+)
 
 print(result)
-print(type(result))
-print(result['summary'])
+print(result.sentiment)
+print(result.summary)

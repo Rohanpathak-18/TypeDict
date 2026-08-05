@@ -1,0 +1,10 @@
+{
+  "title": "student",
+  "type": "object",
+  "description": "A student object",
+  "properties":{
+    "name":"string",
+    "age":"integer"
+  },
+  "required":["name"]
+}
